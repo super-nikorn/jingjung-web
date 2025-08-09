@@ -1,56 +1,85 @@
-"use client";
-import { ReactNode, createContext, useContext, useEffect, useState } from 'react';
-import { onAuthStateChanged, User } from 'firebase/auth';
-import { auth, db } from '@/lib/firebase';
-import { doc, getDoc } from 'firebase/firestore';
+'use client';
 
-interface AuthContextProps {
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import { 
+  User,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signOut,
+  AuthError
+} from 'firebase/auth';
+import { auth } from '@/lib/firebase';
+
+interface AuthContextType {
   user: User | null;
   loading: boolean;
-  role: 'admin' | 'user' | null;
+  signIn: (email: string, password: string) => Promise<void>;
+  signUp: (email: string, password: string) => Promise<void>;
+  logout: () => Promise<void>;
 }
 
-const AuthContext = createContext<AuthContextProps>({ user: null, loading: true, role: null });
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-export function AuthProvider({ children }: { children: ReactNode }) {
+export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
-  const [role, setRole] = useState<'admin' | 'user' | null>(null);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-      console.log('Auth state changed:', { firebaseUser: firebaseUser?.email, uid: firebaseUser?.uid });
-      setUser(firebaseUser);
-      
-      if (firebaseUser) {
-        // ตรวจสอบว่าเป็น admin จาก environment variable
-        const adminEmail = process.env.NEXT_PUBLIC_ADMIN_EMAIL;
-        if (firebaseUser.email === adminEmail) {
-          setRole('admin');
-          console.log('User role set to: admin (email match)');
-        } else {
-          setRole('user');
-          console.log('User role set to: user');
-        }
-      } else {
-        setRole(null);
-        console.log('User role set to: null');
-      }
-      
-      // Set loading to false after everything is set
-      console.log('Auth loading complete');
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      setUser(user);
       setLoading(false);
     });
+
     return () => unsubscribe();
   }, []);
 
+  const signIn = async (email: string, password: string) => {
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+    } catch (error) {
+      const authError = error as AuthError;
+      throw new Error(authError.message);
+    }
+  };
+
+  const signUp = async (email: string, password: string) => {
+    try {
+      await createUserWithEmailAndPassword(auth, email, password);
+    } catch (error) {
+      const authError = error as AuthError;
+      throw new Error(authError.message);
+    }
+  };
+
+  const logout = async () => {
+    try {
+      await signOut(auth);
+    } catch (error) {
+      const authError = error as AuthError;
+      throw new Error(authError.message);
+    }
+  };
+
+  const value = {
+    user,
+    loading,
+    signIn,
+    signUp,
+    logout
+  };
+
   return (
-    <AuthContext.Provider value={{ user, loading, role }}>
+    <AuthContext.Provider value={value}>
       {children}
     </AuthContext.Provider>
   );
 }
 
 export function useAuth() {
-  return useContext(AuthContext);
+  const context = useContext(AuthContext);
+  if (context === undefined) {
+    throw new Error('useAuth must be used within an AuthProvider');
+  }
+  return context;
 }
