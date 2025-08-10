@@ -1,115 +1,93 @@
-# Jingjung System
+# จิงจัง คอม (Jingjung Com)
 
-ระบบจิงจุงพร้อมระบบผู้ใช้และแอดมิน สร้างด้วย Next.js และ Firebase
+เว็บแอปพลิเคชันง่าย ๆ ที่พัฒนาด้วย Next.js และ Firebase โดยมีระบบการยืนยันตัวตนและการจัดการข้อมูลใน Firestore รองรับการใช้งานทั้งผู้ใช้ทั่วไปและผู้ดูแลระบบ (Admin) โดยมีหน้าต่าง ๆ ดังนี้:
 
-## ฟีเจอร์
+- **หน้าหลัก**: หน้าแรกของเว็บไซต์
+- **เข้าสู่ระบบ**: สำหรับผู้ใช้ที่ลงทะเบียนแล้ว
+- **ลงทะเบียน**: สำหรับผู้ใช้ใหม่ที่ต้องการสร้างบัญชี
+- **เข้าสู่ระบบผู้ดูแลระบบ**: สำหรับผู้ดูแลระบบเพื่อเข้าถึงแดชบอร์ด
+- **แดชบอร์ดผู้ใช้**: สำหรับผู้ใช้ทั่วไปเพื่อดูและอัปเดตข้อมูลของตนเอง
+- **แดชบอร์ดผู้ดูแลระบบ**: สำหรับผู้ดูแลระบบเพื่อจัดการข้อมูลผู้ใช้
 
-1. **หน้าหลัก** - แสดงข้อมูลทั่วไปของระบบ
-2. **หน้า Login** - สำหรับผู้ใช้ที่ลงทะเบียนแล้ว
-3. **หน้า Register** - สำหรับลงทะเบียนผู้ใช้ใหม่
-4. **หน้า Userpage** - สำหรับผู้ใช้ส่งข้อมูล HWID
-5. **หน้า Admin Login** - สำหรับแอดมินเข้าสู่ระบบ
-6. **หน้า Admin Dashboard** - สำหรับแอดมินจัดการข้อมูล
+## คุณสมบัติเด่น
 
-## การทำงาน
+- **การยืนยันตัวตน**: ใช้ Firebase Authentication เพื่อความปลอดภัย
+- **การเข้าถึงตามบทบาท**: แยกบทบาทระหว่างผู้ใช้ทั่วไปและผู้ดูแลระบบ
+- **การจัดการข้อมูลใน Firestore**: เก็บข้อมูลผู้ใช้ในคอลเลกชันเดียว (`users`)
+- **แดชบอร์ดผู้ดูแลระบบ**: แสดงเฉพาะผู้ใช้ทั่วไป ไม่รวมผู้ดูแลระบบ
+- **การส่ง HWID**: ผู้ใช้สามารถส่ง Hardware ID (HWID) ได้
+- **กฎความปลอดภัยของ Firestore**: ป้องกันข้อมูลและควบคุมการเข้าถึงตามบทบาท
 
-### สำหรับผู้ใช้ทั่วไป:
-1. เยี่ยมชมหน้าหลักได้โดยไม่ต้องล็อกอิน
-2. ลงทะเบียนด้วยอีเมลและรหัสผ่าน (จะได้สถานะ "user" โดยอัตโนมัติ)
-3. หลังลงทะเบียนสำเร็จให้ไปหน้า login
-4. เมื่อ login แล้วจะไปหน้า userpage
-5. ในหน้า userpage สามารถส่งข้อมูล HWID ได้
-6. ข้อมูลจะถูกบันทึกใน collection "jungjungposData"
-7. มีปุ่มออกจากระบบ จะกลับไปหน้าหลัก
+## เทคโนโลยีที่ใช้
 
-### สำหรับแอดมิน:
-1. เข้าผ่าน URL โดยตรง: localhost:3000/admin-login
-2. ใช้ UID ที่กำหนด: 4VMjKFqvPhe9uPJGen4K7LI4VPD3
-3. หน้า admin-login และ adminpage จะไม่แสดง Navigation
-4. ในหน้า adminpage จะเห็น:
-   - ตารางผู้ใช้ทั้งหมด
-   - ตารางข้อมูล HWID ที่ส่งมา
-   - สถิติต่างๆ
-5. มีปุ่มออกจากระบบ
+- **Frontend**: Next.js, React, Tailwind CSS
+- **Backend**: Firebase Authentication, Firestore
+- **การออกแบบ**: Tailwind CSS
 
-## Collections ใน Firestore
+## วิธีติดตั้ง
 
-### users
-- document ID = UID ของผู้ใช้
-- email: string
-- role: "user" | "admin"
-- hwid: string (เริ่มต้นเป็นค่าว่าง)
-- createdAt: timestamp
+1. โคลนโปรเจกต์:
+   ```bash
+   git clone https://github.com/super-nikorn/jingjung-com-v1.git
+   cd jingjung-com-v1
+   ```
 
-### jungjungposData
-- userId: string (UID ของผู้ใช้)
-- email: string
-- hwid: string
-- timestamp: timestamp
-- status: "active"
+2. ติดตั้ง dependencies:
+   ```bash
+   npm install
+   ```
 
-## Rules ใน Firestore
+3. สร้างไฟล์ `.env.local` ในโฟลเดอร์หลัก และเพิ่มการตั้งค่า Firebase ของคุณ:
+   ```
+   NEXT_PUBLIC_FIREBASE_API_KEY=your_api_key
+   NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_auth_domain
+   NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
+   NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your_storage_bucket
+   NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_messaging_sender_id
+   NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
+   ```
 
-```javascript
+4. รันเซิร์ฟเวอร์สำหรับพัฒนา:
+   ```bash
+   npm run dev
+   ```
+
+5. เปิด [http://localhost:3000](http://localhost:3000) ในเบราว์เซอร์ของคุณ
+
+## กฎความปลอดภัยของ Firestore
+
+แอปนี้ใช้กฎความปลอดภัยของ Firestore ดังนี้เพื่อป้องกันข้อมูล:
+```json
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{userId} {
-      // เจ้าของอ่าน/แก้ไขได้
-      allow read, update: if request.auth.uid == userId;
-
-      // สร้างข้อมูลได้ถ้าล็อกอินแล้ว
-      allow create: if request.auth != null && request.auth.uid == userId;
-
-      // Admin อ่านได้ทุกคน
-      allow read: if request.auth.uid == "4VMjKFqvPhe9uPJGen4K7LI4VPD3";
-    }
-    
-    match /jungjungposData/{docId} {
-      // ผู้ใช้เขียนได้ถ้าล็อกอินแล้ว
-      allow create: if request.auth != null;
-      
-      // Admin อ่านได้ทั้งหมด
-      allow read: if request.auth.uid == "4VMjKFqvPhe9uPJGen4K7LI4VPD3";
+      allow read, write: if request.auth != null && request.auth.uid == userId;
     }
   }
 }
 ```
 
-## การใช้งาน
+## โครงสร้างโฟลเดอร์
 
-1. ติดตั้ง dependencies:
-```bash
-npm install
+```
+src/
+├── app/
+│   ├── page.tsx          # หน้าหลัก
+│   ├── login/            # หน้าเข้าสู่ระบบ
+│   ├── register/         # หน้าลงทะเบียน
+│   ├── admin-login/      # หน้าเข้าสู่ระบบผู้ดูแลระบบ
+│   ├── userpage/         # แดชบอร์ดผู้ใช้
+│   ├── adminpage/        # แดชบอร์ดผู้ดูแลระบบ
+├── components/           # คอมโพเนนต์ที่ใช้ซ้ำได้
+├── context/              # บริบทการยืนยันตัวตน
+├── lib/                  # การตั้งค่า Firebase
 ```
 
-2. ตั้งค่าไฟล์ .env.local:
-```
-NEXT_PUBLIC_FIREBASE_API_KEY=your_api_key
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_auth_domain
-# ... etc
-```
+## การร่วมพัฒนา
 
-3. เริ่มต้น development server:
-```bash
-npm run dev
-```
+ยินดีต้อนรับการร่วมพัฒนา! โปรด fork โปรเจกต์และส่ง pull request
 
-4. เปิดเบราว์เซอร์ไปที่ http://localhost:3000
+## ใบอนุญาต
 
-## URL Routes
-
-- `/` - หน้าหลัก
-- `/login` - หน้าเข้าสู่ระบบ
-- `/register` - หน้าลงทะเบียน
-- `/userpage` - หน้าผู้ใช้ (ต้อง login)
-- `/admin-login` - หน้าเข้าสู่ระบบแอดมิน
-- `/adminpage` - หน้าแอดมิน (ต้อง login ด้วย admin UID)
-
-## เทคโนโลยี
-
-- **Frontend**: Next.js 15 with TypeScript
-- **Authentication**: Firebase Auth
-- **Database**: Cloud Firestore
-- **Styling**: Tailwind CSS
-- **Deployment**: Ready for Vercel
+โปรเจกต์นี้อยู่ภายใต้ใบอนุญาต MIT License.
