@@ -6,7 +6,6 @@ import { doc, getDoc } from 'firebase/firestore';
 import { auth, db } from '../../lib/firebase';
 import { useRouter } from 'next/navigation';
 
-const ADMIN_UID = '4VMjKFqvPhe9uPJGen4K7LI4VPD3'; // UID ของแอดมิน
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState('');
