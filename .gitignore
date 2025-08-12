@@ -13,6 +13,8 @@
 # testing
 /coverage
 
+public/downloads
+
 # next.js
 /.next/
 /out/
