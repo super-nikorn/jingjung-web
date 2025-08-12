@@ -29,9 +29,12 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center">
-      <div className="max-w-md w-full bg-white rounded-lg shadow-md p-6">
-        <h1 className="text-2xl font-bold text-center mb-6">เข้าสู่ระบบ</h1>
+    <div className="bg-gray-50 min-h-screen">
+      <main className="container mx-auto max-w-7xl px-4 py-8">
+        <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-lg mx-auto max-w-md">
+          <h1 className="text-5xl sm:text-7xl font-bold text-center text-gray-800 mb-8">
+            เข้าสู่ระบบ
+          </h1>
         
         {error && (
           <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
@@ -87,7 +90,8 @@ export default function LoginPage() {
             </Link>
           </p>
         </div>
-      </div>
+        </div>
+      </main>
     </div>
   );
 }

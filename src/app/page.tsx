@@ -94,7 +94,7 @@ export default function HomePage() {
                   <div className="text-4xl font-bold bg-gradient-to-r from-yellow-300 to-orange-300 bg-clip-text text-transparent mb-3">
                     30
                   </div>
-                  <div className="text-white text-sm font-medium">
+                  <div className="text-white text-md font-medium">
                     วันทดลองใช้ฟรี
                   </div>
                   <div className="w-10 h-1 bg-gradient-to-r from-yellow-400 to-orange-400 rounded-full mx-auto mt-3"></div>
@@ -105,7 +105,7 @@ export default function HomePage() {
                   <div className="text-4xl font-bold bg-gradient-to-r from-blue-300 to-cyan-300 bg-clip-text text-transparent mb-3">
                     100%
                   </div>
-                  <div className="text-white text-sm font-medium">ปลอดภัย</div>
+                  <div className="text-white text-md font-medium">ปลอดภัย</div>
                   <div className="w-10 h-1 bg-gradient-to-r from-blue-400 to-cyan-400 rounded-full mx-auto mt-3"></div>
                 </div>
 
@@ -113,7 +113,7 @@ export default function HomePage() {
                   <div className="text-4xl font-bold bg-gradient-to-r from-purple-300 to-pink-300 bg-clip-text text-transparent mb-3">
                     ∞
                   </div>
-                  <div className="text-white text-sm font-medium">
+                  <div className="text-white text-md font-medium">
                     อัพเดทฟรี
                   </div>
                   <div className="w-10 h-1 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full mx-auto mt-3"></div>
@@ -251,19 +251,6 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="flex items-start space-x-4">
-                <div className="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <i className="fas fa-headset text-white text-lg"></i>
-                </div>
-                <div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                    ซัพพอร์ต 24/7
-                  </h3>
-                  <p className="text-gray-600">
-                    ทีมงานพร้อมให้ความช่วยเหลือตลอด 24 ชั่วโมง ทุกวัน
-                  </p>
-                </div>
-              </div>
 
               <div className="flex items-start space-x-4">
                 <div className="w-12 h-12 bg-purple-500 rounded-xl flex items-center justify-center flex-shrink-0">
