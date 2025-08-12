@@ -13,7 +13,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError('');
     setLoading(true);
@@ -21,9 +21,9 @@ export default function LoginPage() {
     try {
       await signInWithEmailAndPassword(auth, email, password);
       router.push('/userpage');
-    } catch (error: any) {
-      setError('อีเมลหรือรหัสผ่านไม่ถูกต้อง');
+    } catch (error) {
       console.error('Login error:', error);
+      setError('อีเมลหรือรหัสผ่านไม่ถูกต้อง');
     }
     setLoading(false);
   };

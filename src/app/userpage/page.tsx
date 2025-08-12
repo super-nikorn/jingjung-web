@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../../context/AuthContext';
-import { doc, getDoc, updateDoc, setDoc } from 'firebase/firestore';
+import { doc, getDoc, updateDoc, setDoc, Timestamp } from 'firebase/firestore';
 import { db } from '../../lib/firebase';
 import { useRouter } from 'next/navigation';
 
@@ -10,7 +10,7 @@ interface UserData {
   email: string;
   role: string;
   hwid: string;
-  createdAt: any;
+  createdAt: Timestamp | Date;
 }
 
 export default function UserPage() {
@@ -21,18 +21,7 @@ export default function UserPage() {
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState('');
 
-  useEffect(() => {
-    if (!loading && !user) {
-      router.push('/login');
-      return;
-    }
-
-    if (user) {
-      fetchUserData();
-    }
-  }, [user, loading, router]);
-
-  const fetchUserData = async () => {
+  const fetchUserData = useCallback(async () => {
     if (!user) return;
 
     try {
@@ -41,22 +30,31 @@ export default function UserPage() {
         setUserData(userDoc.data() as UserData);
         setHwid(userDoc.data().hwid || '');
       } else {
-        // ถ้าไม่มี document ให้สร้างใหม่
-        const newUserData = {
+        const newData = {
           email: user.email,
           role: 'user',
           hwid: '',
           createdAt: new Date()
         };
-        await setDoc(doc(db, 'users', user.uid), newUserData);
-        setUserData(newUserData as UserData);
+        await setDoc(doc(db, 'users', user.uid), newData);
+        setUserData(newData as UserData);
       }
-    } catch (error) {
-      console.error('Error fetching user data:', error);
+    } catch (e) {
+      console.error('Error fetching user data:', e);
     }
-  };
+  }, [user]);
 
-  const handleSubmitHwid = async (e: React.FormEvent) => {
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push('/login');
+      return;
+    }
+    if (user) {
+      fetchUserData();
+    }
+  }, [user, loading, router, fetchUserData]);
+
+  const handleSubmitHwid = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!user || !hwid.trim()) return;
 
@@ -64,22 +62,21 @@ export default function UserPage() {
     setMessage('');
 
     try {
-      // อัปเดต HWID ในข้อมูลผู้ใช้เท่านั้น
       await updateDoc(doc(db, 'users', user.uid), {
         hwid: hwid.trim(),
         updatedAt: new Date()
       });
-
       setMessage('ส่งข้อมูล HWID สำเร็จ!');
-      fetchUserData(); // รีเฟรชข้อมูล
-    } catch (error: any) {
+      await fetchUserData();
+    } catch (err) {
+      const error = err as { code?: string; message?: string };
       console.error('Error submitting HWID:', error);
       if (error.code === 'permission-denied') {
         setMessage('ไม่มีสิทธิ์ในการส่งข้อมูล กรุณาติดต่อแอดมิน');
       } else if (error.code === 'not-found') {
         setMessage('ไม่พบข้อมูลผู้ใช้ กรุณาล็อกอินใหม่');
       } else {
-        setMessage('เกิดข้อผิดพลาดในการส่งข้อมูล: ' + error.message);
+        setMessage('เกิดข้อผิดพลาดในการส่งข้อมูล: ' + (error.message || ''));
       }
     }
     setSubmitting(false);
@@ -116,9 +113,9 @@ export default function UserPage() {
               <p><span className="font-medium">สถานะ:</span> {userData?.role || 'user'}</p>
               <p><span className="font-medium">วันที่ลงทะเบียน:</span> {
                 userData?.createdAt ? (
-                  userData.createdAt.toDate ? 
-                    new Date(userData.createdAt.toDate()).toLocaleDateString('th-TH') :
-                    new Date(userData.createdAt).toLocaleDateString('th-TH')
+                  userData.createdAt instanceof Timestamp
+                    ? userData.createdAt.toDate().toLocaleDateString('th-TH')
+                    : (userData.createdAt as Date).toLocaleDateString('th-TH')
                 ) : 'ไม่ทราบ'
               }</p>
               <p><span className="font-medium">HWID ปัจจุบัน:</span> {

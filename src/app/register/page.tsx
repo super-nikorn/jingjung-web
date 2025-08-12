@@ -48,15 +48,16 @@ export default function RegisterPage() {
       setTimeout(() => {
         router.push("/login");
       }, 2000);
-    } catch (error: any) {
-      if (error.code === "auth/email-already-in-use") {
+    } catch (error) {
+      const err = error as { code?: string };
+      if (err.code === "auth/email-already-in-use") {
         setError("อีเมลนี้ถูกใช้งานแล้ว");
-      } else if (error.code === "auth/weak-password") {
+      } else if (err.code === "auth/weak-password") {
         setError("รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร");
       } else {
         setError("เกิดข้อผิดพลาดในการลงทะเบียน");
       }
-      console.error("Registration error:", error);
+      console.error("Registration error:", err);
     }
     setLoading(false);
   };

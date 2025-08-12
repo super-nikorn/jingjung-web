@@ -1,8 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { Timestamp, collection, getDocs, doc, getDoc } from 'firebase/firestore';
 import { useAuth } from '../../context/AuthContext';
-import { collection, getDocs, doc, getDoc } from 'firebase/firestore';
 import { db } from '../../lib/firebase';
 import { useRouter } from 'next/navigation';
 
@@ -11,8 +11,8 @@ interface UserData {
   email: string;
   role: string;
   hwid: string;
-  createdAt: any;
-  updatedAt?: any;
+  createdAt: Timestamp | Date;
+  updatedAt?: Timestamp | Date;
 }
 
 export default function AdminPage() {
@@ -22,55 +22,32 @@ export default function AdminPage() {
   const [loadingData, setLoadingData] = useState(true);
 
   useEffect(() => {
-    if (!loading && !user) {
-      router.push('/admin-login');
-      return;
-    }
-
-    if (user) {
-      checkAdminAccess();
-    }
-  }, [user, loading, router]);
-
-  const checkAdminAccess = async () => {
-    if (!user) return;
-
-    try {
-      const userDoc = await getDoc(doc(db, 'users', user.uid));
-      
-      if (!userDoc.exists() || userDoc.data().role !== 'admin') {
+    async function initAdminPage() {
+      if (loading) return;
+      if (!user) {
         router.push('/admin-login');
         return;
       }
-
-      fetchData();
-    } catch (error) {
-      console.error('Error checking admin access:', error);
-      router.push('/admin-login');
-    }
-  };
-
-  const fetchData = async () => {
-    setLoadingData(true);
-    try {
-      // ดึงข้อมูลผู้ใช้เท่านั้น
-      const usersSnapshot = await getDocs(collection(db, 'users'));
-      const usersData = usersSnapshot.docs.map(doc => ({
-        id: doc.id,
-        ...doc.data()
-      })) as UserData[];
-      
-      // กรองแสดงเฉพาะผู้ใช้ทั่วไป (ไม่ใช่ admin)
-      const regularUsers = usersData.filter(user => user.role !== 'admin');
-      setUsers(regularUsers);
-    } catch (error: any) {
-      console.error('Error fetching data:', error);
-      if (error.code === 'permission-denied') {
-        console.error('Admin permission denied. Please check Firestore rules.');
+      try {
+        // ตรวจสอบสิทธิ์ admin
+        const userDoc = await getDoc(doc(db, 'users', user.uid));
+        if (!userDoc.exists() || userDoc.data().role !== 'admin') {
+          router.push('/admin-login');
+          return;
+        }
+        // ดึงข้อมูลผู้ใช้ทั่วไป
+        const snapshot = await getDocs(collection(db, 'users'));
+        const allUsers = snapshot.docs.map(d => ({ id: d.id, ...d.data() })) as UserData[];
+        setUsers(allUsers.filter(u => u.role !== 'admin'));
+      } catch (e) {
+        console.error('Admin page error:', e);
+        router.push('/admin-login');
+      } finally {
+        setLoadingData(false);
       }
     }
-    setLoadingData(false);
-  };
+    initAdminPage();
+  }, [loading, user, router]);
 
   const handleLogout = async () => {
     await logout();
@@ -115,7 +92,7 @@ export default function AdminPage() {
         <div className="bg-white rounded-lg shadow-md overflow-hidden mb-8">
           <div className="px-6 py-4 bg-gray-50 border-b">
             <h2 className="text-lg font-semibold">ข้อมูลผู้ใช้ทั่วไป ({users.length})</h2>
-            <p className="text-sm text-gray-600">แสดงเฉพาะผู้ใช้ที่มี role = "user" เท่านั้น</p>
+            <p className="text-sm text-gray-600">แสดงเฉพาะผู้ใช้ที่มี role = &apos;user&apos; เท่านั้น</p>
           </div>
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-gray-200">
@@ -146,8 +123,8 @@ export default function AdminPage() {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                       <span className={`px-2 py-1 text-xs rounded-full ${
-                        userData.role === 'admin' 
-                          ? 'bg-red-100 text-red-800' 
+                        userData.role === 'admin'
+                          ? 'bg-red-100 text-red-800'
                           : 'bg-green-100 text-green-800'
                       }`}>
                         {userData.role}
@@ -160,16 +137,16 @@ export default function AdminPage() {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                       {userData.createdAt ? (
-                        userData.createdAt.toDate ? 
-                          new Date(userData.createdAt.toDate()).toLocaleDateString('th-TH') :
-                          new Date(userData.createdAt).toLocaleDateString('th-TH')
+                        userData.createdAt instanceof Timestamp
+                          ? userData.createdAt.toDate().toLocaleDateString('th-TH')
+                          : (userData.createdAt as Date).toLocaleDateString('th-TH')
                       ) : 'ไม่ทราบ'}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                       {userData.updatedAt ? (
-                        userData.updatedAt.toDate ? 
-                          new Date(userData.updatedAt.toDate()).toLocaleString('th-TH') :
-                          new Date(userData.updatedAt).toLocaleString('th-TH')
+                        userData.updatedAt instanceof Timestamp
+                          ? userData.updatedAt.toDate().toLocaleString('th-TH')
+                          : (userData.updatedAt as Date).toLocaleString('th-TH')
                       ) : '-'}
                     </td>
                   </tr>
