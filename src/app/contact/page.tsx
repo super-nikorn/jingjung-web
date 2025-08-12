@@ -2,6 +2,7 @@
 
 import React from "react";
 import "@fortawesome/fontawesome-free/css/all.min.css";
+import Image from "next/image";
 
 const ContactPage = () => {
   return (
@@ -36,9 +37,11 @@ const ContactPage = () => {
                     </span>
                   </span>
                 </div>
-                <img
+                <Image
                   src="/images/idLine-contact.jpg"
                   alt="QR Code Line"
+                  width={200}
+                  height={200}
                   className="w-50 h-50 object-contain rounded-md border border-gray-200 bg-white shadow mt-2"
                 />
               </div>

@@ -1,7 +1,7 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 
-export function middleware(request: NextRequest) {
+export function middleware() {
   // For now, just let everything through - we'll handle auth in components
   return NextResponse.next();
 }
@@ -9,3 +9,6 @@ export function middleware(request: NextRequest) {
 export const config = {
   matcher: ['/userpage', '/adminpage'],
 };
+
+// Middleware is not supported when using `output: 'export'`. Remove it.
+export {};

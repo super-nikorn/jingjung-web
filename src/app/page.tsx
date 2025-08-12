@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useAuth } from "../context/AuthContext";
+import Image from "next/image";
 
 export default function HomePage() {
   const { user } = useAuth();
@@ -11,10 +12,13 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="relative overflow-hidden min-h-screen flex items-center justify-center">
         <div className="absolute inset-0">
-          <img
+          <Image
             src="/images/pic-header.jpg"
             alt="Background"
+            fill
             className="w-full h-full object-cover"
+            style={{objectFit: 'cover'}}
+            priority
           />
         </div>
         <div className="relative w-full max-w-6xl mx-auto px-4 sm:px-3 lg:px-4 py-3">
@@ -25,9 +29,11 @@ export default function HomePage() {
               <div className="relative">
                 {/* Premium Logo Container */}
                 <div className="bg-white/95 backdrop-blur-lg rounded-3xl p-6 lg:p-8 shadow-2xl border border-white/50">
-                  <img
+                  <Image
                     src="/images/posincom.png"
                     alt="Posincom Logo"
+                    width={300}
+                    height={100}
                     className="w-full mx-auto drop-shadow-xl"
                   />
                 </div>
@@ -282,9 +288,11 @@ export default function HomePage() {
             </div>
 
             <div className="text-center lg:text-right">
-              <img
+              <Image
                 src="/logo/jingjungLogo.png"
                 alt="JingJung POS"
+                width={192}
+                height={192}
                 className="h-32 lg:h-48 mx-auto lg:mx-0 mb-8"
               />
               <div className="bg-white rounded-3xl p-8 shadow-xl border border-gray-200">
@@ -314,9 +322,11 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <div className="flex items-center justify-center mb-6">
-              <img
+              <Image
                 src="/logo/jingjungLogo.png"
                 alt="JingJung POS"
+                width={48}
+                height={48}
                 className="h-12 mr-3"
               />
               <h3 className="text-2xl font-bold">จิงจัง-พีโอเอส</h3>

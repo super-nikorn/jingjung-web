@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useAuth } from "../context/AuthContext";
 import { useRouter } from "next/navigation";
 import React, { useState, useRef } from "react";
+import Image from "next/image";
 
 export default function Navigation() {
   const { user, logout } = useAuth();
@@ -58,9 +59,11 @@ export default function Navigation() {
               className="flex gap-2 items-center p-1 text-lg sm:text-xl font-bold text-gray-800 hover:text-blue-600"
               onClick={handleNavClick}
             >
-              <img
-                src="./logo/jingjungLogo.png"
+              <Image
+                src="/logo/jingjungLogo.png"
                 alt="JingJung-POS Logo"
+                width={32}
+                height={32}
                 className="h-8"
               />
               <span className="hidden sm:inline">จิงจัง-พีโอเอส</span>

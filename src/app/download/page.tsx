@@ -3,6 +3,7 @@
 import React from "react";
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import Link from "next/link";
+import Image from "next/image";
 
 const DownloadPage = () => {
   return (
@@ -72,9 +73,11 @@ const DownloadPage = () => {
                   </ul>
                 </div>
                 <div className="flex-shrink-0 flex justify-center md:justify-end items-center">
-                  <img
+                  <Image
                     src="/images/qr-code-payment.jpg"
                     alt="Payment QR Code"
+                    width={240}
+                    height={240}
                     className="w-60 h-60 object-contain"
                   />
                 </div>

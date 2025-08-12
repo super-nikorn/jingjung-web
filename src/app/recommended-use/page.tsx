@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 
 const RecommendedUsePage = () => {
@@ -37,9 +38,11 @@ const RecommendedUsePage = () => {
                 <h2 className="text-2xl font-semibold text-gray-800 mb-4">
                   ขั้นตอนที่ {num}
                 </h2>
-                <img
+                <Image
                   src={`/images/use-program/${num}.png`}
                   alt={`ขั้นตอนที่ ${num}`}
+                  width={600}
+                  height={400}
                   className="w-full rounded-lg shadow mb-4"
                 />
                 <p className="text-gray-700 leading-relaxed">{desc}</p>
