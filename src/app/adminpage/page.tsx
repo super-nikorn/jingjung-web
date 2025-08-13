@@ -70,7 +70,7 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="mx-auto max-w-7xl px-4 py-8">
       {/* Header สำหรับแอดมิน (ไม่มี Navigation) */}
       <div className="bg-red-600 text-white p-4">
         <div className="container mx-auto flex justify-between items-center">

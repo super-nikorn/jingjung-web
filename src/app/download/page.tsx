@@ -31,7 +31,7 @@ const DownloadPage = () => {
                 <li>ดาวน์โหลดทดลองใช้งานฟรี ก่อนตัดสินใจซื้อ</li>
                 <li>ระบบปฏิบัติการที่รองรับ: Windows 10 ขึ้นไป</li>
                 <Link
-                  href="/downloads/JingJung-POS Setup.exe" // เปลี่ยน path ให้ตรงกับไฟล์จริง
+                  href="https://drive.google.com/uc?export=download&id=1tQL4VBAz8_9whStSFfSzOTO_NemJbt0X"
                   download
                   className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold text-lg transition mb-6"
                 >
