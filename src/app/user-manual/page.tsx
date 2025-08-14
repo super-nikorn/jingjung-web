@@ -1,137 +1,138 @@
-'use client';
+"use client";
 
-import React from 'react';
+import React, { useState } from 'react';
+import "@fortawesome/fontawesome-free/css/all.min.css";
 import Image from 'next/image';
-import '@fortawesome/fontawesome-free/css/all.min.css';
 
-const RecommendedUsePage = () => {
-  // ขั้นตอนการลงทะเบียน/activate license (1.0-1.8)
-  // เฉพาะขั้นตอน 1.0-1.6 ที่มีภาพเท่านั้น
-  const licenseSteps = [
-    { num: '1.0', desc: 'เปิดโปรแกรมครั้งแรก ระบบจะแสดงหน้าต่างลงทะเบียน License อัตโนมัติ' },
-    { num: '1.1', desc: 'ตรวจสอบ Hardware ID ที่แสดงในหน้าต่าง License (ใช้สำหรับขอ License)' },
-    { num: '1.2', desc: 'กรอกข้อมูลลูกค้าให้ครบถ้วน เช่น ชื่อ, อีเมล, เบอร์โทรศัพท์' },
-    { num: '1.3', desc: 'แนบหลักฐานการชำระเงิน (สลิปโอนเงิน) โดยกดปุ่มเลือกไฟล์' },
-    { num: '1.4', desc: 'ตรวจสอบข้อมูลให้ถูกต้อง แล้วกดปุ่ม "ขอ License"' },
-    { num: '1.5', desc: 'รอเจ้าหน้าที่ตรวจสอบและส่ง License Key ให้ทางอีเมลที่ลงทะเบียนไว้' },
-    { num: '1.6', desc: 'เมื่อได้รับ License Key ให้นำมากรอกในช่อง "License Key"' },
+export default function UserManualPage() {
+  const manualGroups = [
+    {
+      key: 'group1',
+      label: 'เริ่มต้นใช้งานโปรแกรม',
+      steps: [
+        { id: '1.0', desc: 'เปิดหน้าจอจัดการ License' },
+        { id: '1.1', desc: 'ดูสถานะ License ปัจจุบันและข้อมูล Hardware ID' },
+        { id: '1.2', desc: 'เปิดใช้งาน License Key ที่ได้รับ' },
+        { id: '1.3', desc: 'ดูวิธีการขอซื้อ License และคัดลอก Hardware ID' },
+        { id: '1.4', desc: 'กรอกข้อมูลลูกค้าและแนบสลิปการโอนเงิน' },
+        { id: '1.5', desc: 'ส่งคำขอ License ออนไลน์และรอการอนุมัติ' },
+        { id: '1.6', desc: 'ตรวจสอบสถานะคำขอและติดตามผล' },
+      ],
+    },
+    {
+      key: 'group2',
+      label: 'หน้าหลักและหน้าขายสินค้า',
+      steps: [
+        {
+          id: '2.0',
+          desc: `เมนูหน้าขายสินค้าแบ่งเป็น 3 ส่วนหลัก: เมนูด้านซ้าย, รายการสินค้า และตะกร้าสินค้า/สรุปยอด
+          ใช้ช่องค้นหาเพื่อค้นหาสินค้าด้วยชื่อ รหัส หรือสแกนบาร์โค้ดแล้วกด Enter เพื่อเพิ่มสินค้าลงตะกร้า กรองหมวดหมู่ และใช้คีย์ลัด Ctrl+F/F2 โฟกัสค้นหา, F12 เปิดหน้าชำระเงิน`,
+        },
+        {
+          id: '2.1',
+          desc: 'ในหน้าชำระเงิน เลือกวิธีชำระเงิน (เงินสด/โอนเงิน) กรอกจำนวนเงินที่รับ หรือกด F11 รับเงินพอดี สามารถเลือกพิมพ์ใบเสร็จหรือดูตัวอย่างก่อนยืนยัน แล้วคลิกปุ่มชำระเงินเพื่อบันทึกและพิมพ์ใบเสร็จ',
+        },
+      ],
+    },
+    {
+      key: 'group3',
+      label: 'จัดการสินค้า',
+      steps: [
+        {
+          id: '3.0',
+          desc: 'เปิดหน้าจอ "จัดการสินค้า" แล้วคลิกปุ่ม "เพิ่มสินค้า" เพื่อเข้าสู่ฟอร์มเพิ่มสินค้าใหม่',
+        },
+        {
+          id: '3.1',
+          desc: 'กรอกข้อมูลสินค้าหลัก เช่น รหัสสินค้า (ต้องไม่ซ้ำ), ชื่อสินค้า (ไทย/อังกฤษ), หมวดหมู่, ผู้จำหน่าย, หน่วย, ราคาทุน, ราคาขาย, จำนวนปัจจุบัน, สต็อกต่ำสุด/สูงสุด และสถานะการใช้งาน สามารถอัปโหลดหรือเปลี่ยนรูปภาพสินค้าได้',
+        },
+        {
+          id: '3.2',
+          desc: 'การแก้ไขสินค้า: คลิกปุ่ม "แก้ไข" ที่แถวสินค้าที่ต้องการ ระบบจะแสดงข้อมูลเดิมในฟอร์ม สามารถแก้ไขข้อมูลและบันทึกได้ทันที',
+        },
+        {
+          id: '3.3',
+          desc: 'การลบสินค้า: หากสินค้านั้นไม่มีประวัติการขาย สามารถลบออกจากระบบได้ทันที แต่ถ้าสินค้ามีประวัติการขาย โปรแกรมจะไม่ลบข้อมูล แต่จะปิดการใช้งานสินค้าแทน (สถานะ "ปิดใช้งาน") สินค้านี้จะไม่สามารถนำมาขายได้อีก',
+        },
+        {
+          id: '3.4',
+          desc: 'หน้าเพิ่มหมวดหมู่สินค้า: สามารถเข้าจากเมนู "หมวดหมู่สินค้า" แล้วคลิกปุ่ม "เพิ่มหมวดหมู่" จะมีฟอร์มให้กรอกชื่อหมวดหมู่ (ไทย/อังกฤษ) และรายละเอียดเพิ่มเติม',
+        },
+        {
+          id: '3.5',
+          desc: 'ข้อมูลที่จำเป็นในหมวดหมู่สินค้า: ต้องกรอกชื่อหมวดหมู่ (ภาษาไทย) อย่างน้อย 1 ช่อง ส่วนชื่อภาษาอังกฤษและรายละเอียดเป็นข้อมูลเสริม',
+        },
+        {
+          id: '3.6',
+          desc: 'ตัวอย่างการพิมพ์บาร์โค้ด: หลังเพิ่มสินค้าสำเร็จ สามารถเลือกสินค้าที่ต้องการแล้วคลิกปุ่ม "พิมพ์บาร์โค้ด" เพื่อพิมพ์สติ๊กเกอร์บาร์โค้ดสำหรับติดที่ตัวสินค้า',
+        },
+      ],
+    },
   ];
+  // Images available for these steps
+  const imageSteps = ['1.0','1.1','1.2','1.3','1.4','1.5','1.6','2.0','2.1','3.0','3.1','3.2','3.3','3.4','3.5','3.6'];
+  // State for accordion
+  const [openGroup, setOpenGroup] = useState(manualGroups[0].key);
+  const selectedGroupData = manualGroups.find((g) => g.key === openGroup);
 
-  // ขั้นตอนการใช้งานทั่วไป (ต่อจากเดิม)
-  const stepsData = [
-    { num: 2, desc: 'หน้าเข้าสู่ระบบ กรอก User: admin และ Password: admin123 แล้วกด Login' },
-    { num: 3, desc: 'หน้าหลัก - เมนูการขาย (Sales) เพื่อเริ่มสร้างรายการขายใหม่' },
-    { num: 4, desc: 'หน้าชำระเงิน - เลือกวิธีชำระเงินและยืนยันการชำระ' },
-    { num: 5, desc: 'หน้าแดชบอร์ด (Dashboard) แสดงภาพรวมยอดขายและสถานะสต็อก' },
-    { num: 6, desc: 'สรุปยอดขาย - แสดงกราฟและตัวเลขยอดขายรายวัน/เดือน/ปี' },
-    { num: 7, desc: 'ประวัติการขาย & รีปริ้น - ค้นหารายการขายที่ผ่านมาและพิมพ์ใบเสร็จซ้ำ' },
-    { num: 8, desc: 'ใบกำกับภาษีตัวอย่าง - ดูรูปแบบใบกำกับภาษีที่สามารถพิมพ์ได้' },
-    { num: 9, desc: 'สร้างใบเสนอราคา - จัดทำเอกสารเสนอราคาให้กับลูกค้า' },
-    { num: 10, desc: 'จัดการสินค้า - เพิ่ม แก้ไข หรือลบข้อมูลสินค้าในระบบ' },
-    { num: 11, desc: 'จัดการหมวดหมู่สินค้า - สร้างหรือแก้ไขกลุ่มหมวดหมู่สินค้า' },
-    { num: 12, desc: 'พิมพ์บาร์โค้ด - สร้างและพิมพ์บาร์โค้ดสินค้าในรูปแบบต่างๆ' },
-    { num: 13, desc: 'เพิ่มผู้ใช้ใหม่ - กำหนดสิทธิ์การเข้าถึงระบบให้กับผู้ใช้แต่ละคน' },
-    { num: 14, desc: 'เพิ่มลูกค้าใหม่ - ลงทะเบียนข้อมูลลูกค้าและเริ่มระบบสะสมแต้ม' }
-  ];
   return (
-    <div className="bg-gradient-to-br from-blue-50 to-white min-h-screen py-8">
-      <main className="container mx-auto max-w-7xl px-4">
-        <div className="bg-white p-6 sm:p-10 rounded-2xl shadow-2xl border border-blue-100">
-          <header className="mb-10">
-            <h1 className="text-4xl sm:text-6xl font-extrabold text-center text-blue-800 mb-4 tracking-tight drop-shadow">
-              <i className="fas fa-book-open text-blue-500 mr-3"></i>
-              คู่มือการใช้งาน JingJung POS
-            </h1>
-            <p className="text-gray-600 text-lg text-center max-w-2xl mx-auto">
-              ศูนย์รวมขั้นตอนการเริ่มต้นใช้งานระบบ ตั้งแต่การลงทะเบียน License จนถึงการใช้งานฟีเจอร์ต่าง ๆ อย่างมืออาชีพ
-            </p>
-            <div className="flex justify-center mt-4">
-              <span className="inline-block bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-base font-semibold shadow">
-                <i className="fas fa-user-shield mr-2"></i>
-                รหัสเข้าโปรแกรม: <span className="font-bold">User: admin</span> / <span className="font-bold">Password: admin123</span>
-              </span>
-            </div>
-          </header>
+    <div className="bg-gray-50 min-h-screen">
+      <main className="container mx-auto max-w-7xl px-4 py-8">
+        <div className="bg-white p-6 sm:p-8 rounded-2xl shadow-lg">
+          <h1 className="text-5xl sm:text-7xl font-bold text-center text-gray-800 mb-8">
+            <i className="fas fa-book-open text-blue-500 mr-2"></i>
+            คู่มือการใช้งานโปรแกรม
+          </h1>
+          <p className="text-gray-700 text-center mb-8">
+            แนะนำขั้นตอนการใช้งาน JingJung-POS สำหรับผู้ใช้งานมืออาชีพ
+          </p>
 
-          {/* ขั้นตอนการลงทะเบียน/activate license */}
-          <section className="mb-20">
-            <h2 className="text-2xl sm:text-3xl font-bold text-blue-700 mb-10 text-center flex items-center justify-center gap-2">
-              <i className="fas fa-key text-blue-500"></i>
-              คู่มือการลงทะเบียนและเปิดใช้งาน License
-            </h2>
-            {/* Stepper แบบ grid card ทันสมัย */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-              {licenseSteps.map(({ num, desc }) => (
-                <div key={num} className="bg-gradient-to-br from-blue-50 to-white border border-blue-100 rounded-2xl shadow-lg flex flex-col items-center p-8 h-full transition-transform hover:scale-[1.02]">
-                  <div className="flex flex-col items-center mb-6">
-                    <div className="bg-blue-600 text-white rounded-full w-16 h-16 flex items-center justify-center text-3xl font-bold shadow mb-3">
-                      {num}
-                    </div>
-                    <span className="text-xl font-semibold text-blue-900 text-center">ขั้นตอนที่ {num}</span>
-                  </div>
-                  <div className="w-full flex-1 flex flex-col items-center justify-center mb-4">
-                    <div className="bg-white border border-dashed border-gray-200 rounded-lg overflow-hidden flex items-center justify-center min-h-[260px] w-full mb-4">
-                      <Image
-                        src={`/images/use-program/${num}.png`}
-                        alt={`ขั้นตอนที่ ${num}`}
-                        width={480}
-                        height={270}
-                        className="w-full h-auto object-contain"
-                        style={{maxHeight:'340px'}}
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none';
-                        }}
-                        priority={num === '1.0'}
-                      />
-                    </div>
-                    <p className="text-gray-700 text-lg leading-relaxed text-center">{desc}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
+          {/* Layout: Sidebar + Content */}
+          <div className="flex flex-col md:flex-row gap-8">
+            {/* Sidebar Navigation */}
+            <nav className="md:w-1/4 w-full mb-4 md:mb-0">
+              <ul className="space-y-2">
+                {manualGroups.map((group) => (
+                  <li key={group.key}>
+                    <button
+                      onClick={() => setOpenGroup(group.key)}
+                      className={`w-full flex items-center gap-2 px-4 py-3 rounded-lg transition-colors duration-200 text-left
+                        ${openGroup === group.key ? 'bg-blue-100 text-blue-700 font-bold shadow border-l-4 border-blue-500' : 'bg-gray-100 text-gray-800 hover:bg-blue-50'}`}
+                    >
+                      <i className={`fas ${openGroup === group.key ? 'fa-folder-open' : 'fa-folder'} ${openGroup === group.key ? 'text-blue-500' : 'text-yellow-500'}`}></i>
+                      <span>{group.label}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </nav>
 
-          {/* ขั้นตอนการใช้งานทั่วไป */}
-          <section className="space-y-12 mt-20">
-            <h2 className="text-2xl sm:text-3xl font-bold text-blue-700 mb-8 text-center flex items-center justify-center gap-2">
-              <i className="fas fa-book text-blue-500"></i>
-              คู่มือการใช้งานโปรแกรมทั่วไป
-            </h2>
-            <ol className="space-y-10">
-              {stepsData.map(({ num, desc }) => (
-                <li key={num} className="flex flex-col md:flex-row md:items-center md:gap-8">
-                  <div className="flex-shrink-0 w-full md:w-2/5">
-                    <div className="bg-gray-50 border border-dashed border-gray-200 rounded-lg overflow-hidden flex items-center justify-center min-h-[220px] md:min-h-[320px]">
-                      <Image
-                        src={`/images/use-program/${num}.png`}
-                        alt={`ขั้นตอนที่ ${num}`}
-                        width={520}
-                        height={320}
-                        className="w-full h-auto object-contain"
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none';
-                        }}
-                        priority={num === 2}
-                      />
+            {/* Content Area */}
+            <section className="flex-1 space-y-8">
+              {selectedGroupData && (
+                <>
+                  <h2 className="text-3xl font-semibold text-gray-800 mb-4">{selectedGroupData.label}</h2>
+                  {selectedGroupData.steps.map((step) => (
+                    <div key={step.id} className="max-w-3xl mx-auto bg-white p-6 rounded-lg shadow-lg">
+                      {imageSteps.includes(step.id) && (
+                        <Image
+                          src={`/images/use-program/${step.id}.png`}
+                          alt={step.desc}
+                          width={1200}
+                          height={800}
+                          className="w-full rounded-lg shadow-md object-contain"
+                        />
+                      )}
+                      {/* Description under image */}
+                      <p className="mt-4 text-gray-700 text-lg whitespace-pre-line">{step.desc}</p>
                     </div>
-                  </div>
-                  <div className="mt-4 md:mt-0 md:w-3/5">
-                    <div className="flex items-center gap-3 mb-2">
-                      <span className="bg-blue-400 text-white rounded-full w-10 h-10 flex items-center justify-center text-lg font-bold shadow">
-                        {num}
-                      </span>
-                      <span className="text-xl font-semibold text-blue-900">ขั้นตอนที่ {num}</span>
-                    </div>
-                    <p className="text-gray-700 text-lg leading-relaxed">{desc}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
+                  ))}
+                </>
+              )}
+            </section>
+          </div>
         </div>
       </main>
     </div>
   );
-};
-
-export default RecommendedUsePage;
+}
