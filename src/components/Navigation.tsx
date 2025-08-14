@@ -140,29 +140,28 @@ export default function Navigation() {
                 <div className="absolute left-0 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-50 animate-fadeIn">
                   <Link
                     href="/my-product"
-                    className="block text-gray-600 hover:bg-blue-50 hover:text-blue-600 px-3 py-2 rounded-md text-base md:text-lg font-medium items-center gap-1"
+                    className="flex text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-base font-medium items-center gap-1"
                     onClick={() => setFeatureDropdown(false)}
                   >
+                    <i className="fas fa-star"></i>
                     คุณสมบัติหลัก
                   </Link>
                   <Link
-                    href="/recommended-use"
-                    className="block text-gray-600 hover:bg-blue-50 hover:text-blue-600 px-3 py-2 rounded-md text-base md:text-lg font-medium items-center gap-1"
+                    href="/user-manual"
+                    className="flex text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-base font-medium items-center gap-1"
                     onClick={() => setFeatureDropdown(false)}
                   >
-                    แนะนำการใช้งาน
+                    <i className="fas fa-book"></i>
+                    คู่มือผู้ใช้
                   </Link>
                   <div className="relative">
                     <Link
                       href="/download"
-                      className="block text-gray-600 hover:bg-blue-50 hover:text-blue-600 px-3 py-2 rounded-md text-base md:text-lg font-medium items-center gap-1"
+                      className="flex text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-base font-medium items-center gap-1"
                     >
                       <i className="fas fa-download"></i>
                       ดาวน์โหลด
                     </Link>
-                    <span className="absolute -top-0 -right-0 bg-red-500 text-white text-xs px-2 py-0.5 rounded rotate-12 shadow font-bold select-none pointer-events-none">
-                      HOT
-                    </span>
                   </div>
                 </div>
               )}
@@ -258,17 +257,19 @@ export default function Navigation() {
                 <div className="ml-4 border-l border-blue-100 pl-2 mt-1">
                   <Link
                     href="/my-product"
-                    className="block px-2 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 text-base font-medium rounded-t-md"
+                    className="flex text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-base font-medium items-center gap-1"
                     onClick={handleDropdownMobileClose}
                   >
-                    คุณสมบัติหลัก
+                    <i className="fas fa-star"></i>
+                     คุณสมบัติหลัก
                   </Link>
                   <Link
-                    href="/recommended-use"
-                    className="block px-2 py-2 text-gray-700 hover:bg-blue-50 hover:text-blue-600 text-base font-medium rounded-b-md"
+                    href="/user-manual"
+                    className="flex text-gray-700 hover:text-blue-600 px-3 py-2 rounded-md text-base font-medium items-center gap-1"
                     onClick={handleDropdownMobileClose}
                   >
-                    แนะนำการใช้งาน
+                    <i className="fas fa-book"></i>
+                     คู่มือผู้ใช้
                   </Link>
                   <div className="relative">
                     <Link
@@ -279,9 +280,6 @@ export default function Navigation() {
                       <i className="fas fa-download"></i>
                       ดาวน์โหลด
                     </Link>
-                    <span className="absolute -top-0 ml-30 bg-red-500 text-white text-xs px-2 py-0.5 rounded rotate-12 shadow font-bold select-none pointer-events-none">
-                      HOT
-                    </span>
                   </div>
                 </div>
               )}
