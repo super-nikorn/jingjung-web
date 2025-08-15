@@ -60,11 +60,11 @@ export default function Navigation() {
               onClick={handleNavClick}
             >
               <Image
-                src="/logo/jingjungLogo.png"
+                src="/logo/jingjungLogo.webp"
                 alt="JingJung-POS Logo"
                 width={32}
                 height={32}
-                className="h-8"
+                className="h-8 w-8"
               />
               <span className="hidden sm:inline">จิงจัง-พีโอเอส</span>
             </Link>

@@ -18,9 +18,10 @@ export default function HomePage() {
               <Image
                 src="/images/posincom.webp"
                 alt="Posincom Logo"
-                width={720}
-                height={240}
-                className="h-auto w-[500px] sm:w-[600px] md:w-[720px] drop-shadow-xl"
+                width={360}
+                height={120}
+                sizes="(max-width: 640px) 90vw, (max-width: 1024px) 600px, 720px"
+                className="h-auto w-[90vw] max-w-[360px] sm:max-w-[600px] md:max-w-[720px] drop-shadow-xl"
                 priority
               />
               <span className="absolute -top-2 -right-3 bg-yellow-300 text-gray-900 text-xs font-bold px-3 py-1 rounded-full shadow">
@@ -136,7 +137,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
           <div className="rounded-3xl border border-gray-200 bg-white p-8 md:p-10 flex flex-col md:flex-row items-center gap-8">
             <Image
-              src="/logo/jingjungLogo.png"
+              src="/logo/jingjungLogo.webp"
               alt="JingJung POS"
               width={128}
               height={128}
@@ -177,7 +178,7 @@ export default function HomePage() {
           <div className="flex flex-col items-center text-center gap-3">
             <div className="flex items-center gap-3">
               <Image
-                src="/logo/jingjungLogo.png"
+                src="/logo/jingjungLogo.webp"
                 alt="JingJung POS"
                 width={40}
                 height={40}
