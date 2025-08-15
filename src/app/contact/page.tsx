@@ -38,7 +38,7 @@ const ContactPage = () => {
                   </span>
                 </div>
                 <Image
-                  src="/images/idLine-contact.jpg"
+                  src="/images/idLine-contact.webp"
                   alt="QR Code Line"
                   width={200}
                   height={200}

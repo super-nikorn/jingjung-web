@@ -74,7 +74,7 @@ const DownloadPage = () => {
                 </div>
                 <div className="flex-shrink-0 flex justify-center md:justify-end items-center">
                   <Image
-                    src="/images/qr-code-payment.jpg"
+                    src="/images/qr-code-payment.webp"
                     alt="Payment QR Code"
                     width={240}
                     height={240}

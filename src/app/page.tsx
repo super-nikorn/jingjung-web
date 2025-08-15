@@ -16,7 +16,7 @@ export default function HomePage() {
           <div className="flex flex-col items-center text-center gap-6">
             <div className="relative">
               <Image
-                src="/images/posincom.png"
+                src="/images/posincom.webp"
                 alt="Posincom Logo"
                 width={720}
                 height={240}

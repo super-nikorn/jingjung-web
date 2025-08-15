@@ -283,7 +283,7 @@ export default function UserManualPage() {
                     >
                       {imageSteps.includes(step.id) && (
                         <Image
-                          src={`/images/use-program/${step.id}.png`}
+                          src={`/images/use-program/${step.id}.webp`}
                           alt={step.desc}
                           width={1200}
                           height={800}
